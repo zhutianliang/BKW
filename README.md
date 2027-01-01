@@ -1,6 +1,13 @@
-# BKW 官网
+# BKW
 
-BKW（Android 上的 Ubuntu + GNOME 桌面）官方站点，使用 Python 构建与提供更新检测接口，静态产物托管在 GitHub Pages。
+BKW 是运行在 Android 上的 Linux 桌面环境（Ubuntu 24.04 + GNOME，免 Root）。本仓库包含：
+
+- `android/`：Android 客户端源码（Kotlin + Jetpack Compose）
+- `docs/`：官网与更新接口的 GitHub Pages 静态产物
+
+## 官网
+
+BKW 官方站点使用 Python 构建与提供更新检测接口，静态产物托管在 GitHub Pages。
 
 - 官网：https://zhutianliang.github.io/windroid/
 - 仓库：https://github.com/zhutianliang/windroid

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BKW — 把完整的 Linux 桌面装进口袋</title>
-<meta name="description" content="BKW 是运行在 Android 上的 Linux 桌面环境：基于 proot 的 Ubuntu 24.04 + GNOME，支持微信、QQ、VLC 等桌面应用，支持电脑键鼠直通控制。">
+<title>BKW — 在 Android 上运行 Linux 桌面</title>
+<meta name="description" content="BKW：在 Android 上运行 Ubuntu 24.04 + GNOME 桌面，免 Root，支持微信、QQ、VLC 与电脑键鼠直通。">
 <meta name="theme-color" content="#f6f1e6">
 <link rel="preconnect" href="https://miaoda.feishu.cn">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap">
@@ -103,17 +103,11 @@ button{font:inherit;border:0;background:none;cursor:pointer}
 .menu-btn svg{width:20px;height:20px}
 
 /* ===== 首屏 ===== */
-.hero{padding:148px 0 46px}
+.hero{padding:136px 0 8px}
 .hero-grid{display:grid;grid-template-columns:1.03fr .97fr;gap:42px;align-items:center}
-.pill{
-  display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;
-  background:rgba(255,252,244,.62);border:1px solid rgba(255,255,255,.82);
-  font-size:13px;font-weight:600;color:var(--blue-deep);letter-spacing:.01em;
-  box-shadow:0 8px 22px -16px rgba(70,58,32,.45);
-}
-.pill .dot{width:7px;height:7px;border-radius:50%;background:#3f9d6b;box-shadow:0 0 0 4px rgba(63,157,107,.16)}
+.eyebrow{margin-bottom:14px;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--blue)}
 .hero h1{
-  margin-top:20px;font-size:clamp(38px,5.2vw,66px);line-height:1.1;letter-spacing:-.02em;font-weight:900;font-family:var(--font-serif);
+  font-size:clamp(38px,5.2vw,62px);line-height:1.12;letter-spacing:-.02em;font-weight:900;font-family:var(--font-serif);
 }
 .hero h1 .grad{
   background:linear-gradient(100deg,#1e5c48 0%,#2f7a5f 42%,#c95f33 100%);
@@ -264,6 +258,12 @@ section{padding:72px 0 0}
 .code .k{color:#a8d5b8}.code .s{color:#f3b37a}.code .n{color:#f2cf73}.code .p{color:#e7a37f}.code .c2{color:#9d9c88}
 .api-hint{font-size:12.5px;color:var(--muted);line-height:1.7}
 .api-hint code{font-family:Consolas,monospace;background:rgba(30,92,72,.09);padding:1px 5px;border-radius:5px;color:var(--blue-deep);font-size:11.5px}
+details.api-more{border-top:1px solid rgba(30,92,72,.12);padding-top:12px}
+details.api-more summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--blue-deep)}
+details.api-more summary::-webkit-details-marker{display:none}
+details.api-more summary::after{content:"+";font-size:16px;font-weight:500;line-height:1;margin-left:auto;transition:transform .2s}
+details.api-more[open] summary::after{transform:rotate(45deg)}
+details.api-more .code{margin-top:10px;font-size:11.5px;padding:12px 14px}
 
 /* ===== FAQ ===== */
 .faq{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -341,8 +341,6 @@ footer{padding:72px 0 34px}
       <a href="#features">特性</a>
       <a href="#quickstart">快速开始</a>
       <a href="#download">下载</a>
-      <a href="#api">更新接口</a>
-      <a href="#faq">常见问题</a>
       <a href="{{REPO_URL}}" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
@@ -359,35 +357,22 @@ footer{padding:72px 0 34px}
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="pill"><span class="dot"></span> Android × Linux 桌面 · 无需 Root</span>
-        <h1>把完整的 <span class="grad">Linux 桌面</span><br>装进口袋</h1>
-        <p class="lead">BKW 让你在 Android 手机上运行 Ubuntu 24.04 + GNOME 桌面。Dock 一点即开微信、QQ、VLC；接上电脑，鼠标键盘直接操控整张桌面。</p>
+        <p class="eyebrow">Android · Ubuntu 24.04 · GNOME</p>
+        <h1>手机上运行<br><span class="grad">完整 Linux 桌面</span></h1>
+        <p class="lead">BKW 基于 proot 运行 Ubuntu 24.04 + GNOME，无需 Root。Dock 一键启动微信、QQ、VLC。</p>
         <div class="hero-actions">
           <a class="btn btn-primary" id="heroDownload" href="{{DOWNLOAD_URL}}" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
-            立即下载 · v{{VERSION}}
+            下载 APK · v{{VERSION}}
           </a>
           <a class="btn btn-ghost" href="{{REPO_URL}}" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
             查看源码
           </a>
         </div>
-        <div class="hero-meta">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg> 本地 proot 运行</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4"/></svg> 电脑键鼠直通</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 发布 {{RELEASE_DATE}}</span>
-        </div>
       </div>
 
       <div class="stage">
-        <div class="float-card glass float-1">
-          <span class="fc-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
-          <div>外接键鼠已连接<small>UHID · 免扩展坞</small></div>
-        </div>
-        <div class="float-card glass float-2">
-          <span class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg></span>
-          <div>v{{VERSION}} 已发布<small>支持应用内更新检测</small></div>
-        </div>
         <div class="desktop glass">
           <div class="desktop-inner">
             <div class="desktop-top">
@@ -420,30 +405,14 @@ footer{padding:72px 0 34px}
                   <div class="term-head"><span class="win-dots"><i></i><i></i><i></i></span><span style="margin-left:6px">bkw@ubuntu: ~</span></div>
                   <div class="term-body">
                     <div><span class="p">bkw@ubuntu</span>:<span class="c">~</span>$ uname -sr</div>
-                    <div>Linux 6.8.0-proot aarch64</div>
-                    <div><span class="p">bkw@ubuntu</span>:<span class="c">~</span>$ echo "hello from pocket linux"</div>
-                    <div class="dim">hello from pocket linux</div>
+                    <div class="dim">Linux 6.8.0-proot aarch64</div>
                     <div><span class="p">bkw@ubuntu</span>:<span class="c">~</span>$ <span class="term-cursor"></span></div>
                   </div>
-                </div>
-                <div class="app-row">
-                  <span class="app-chip wx"><i>微</i> 微信已启动</span>
-                  <span class="app-chip qq"><i>Q</i> QQ 已启动</span>
-                  <span class="app-chip vlc"><i>V</i> VLC 已启动</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </div>
-
-    <div class="container">
-      <div class="stat-strip glass reveal">
-        <div class="stat"><b>Ubuntu 24.04</b><span>GNOME 46 桌面</span></div>
-        <div class="stat"><b>8 核 / 8G</b><span>桌面实例配置</span></div>
-        <div class="stat"><b>一键启动</b><span>Dock 常用应用</span></div>
-        <div class="stat"><b>实时直连</b><span>VNC 画面同步</span></div>
       </div>
     </div>
   </section>
@@ -452,44 +421,30 @@ footer{padding:72px 0 34px}
   <section id="features">
     <div class="container">
       <div class="sec-head reveal">
-        <span class="sec-tag">Features</span>
-        <h2>为移动端而生的<br>桌面级 Linux 体验</h2>
-        <p>不是简陋的命令行模拟器，而是一整套可以真正办公、聊天、看视频的桌面环境。</p>
+        <span class="sec-tag">特性</span>
+        <h2>桌面该有的，都在</h2>
+        <p>完整桌面、常用应用、电脑键鼠直通和应用内更新。</p>
       </div>
       <div class="bento">
-        <article class="card glass c-4 reveal">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M8 20h8M12 16v4"/><path d="M8 9h8M8 12h5"/></svg></div>
-          <h3>完整的 Ubuntu 24.04 + GNOME 桌面</h3>
-          <p>基于 proot 在应用私有目录运行完整 Linux rootfs，无需 Root、不破坏系统分区、不刷机。关掉应用，数据仍留在手机本地。</p>
-          <div class="mini-list">
-            <span>Ubuntu 24.04</span><span>GNOME 46</span><span>proot 免 Root</span><span>本地 rootfs</span>
-          </div>
+        <article class="card highlight c-3 reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M8 20h8M12 16v4"/></svg></div>
+          <h3>Ubuntu 24.04 + GNOME</h3>
+          <p>基于 proot 运行完整 rootfs，无需 Root、不刷机；内置 VNC 横屏全屏显示。</p>
         </article>
-        <article class="card highlight c-2 reveal">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 10h16M8 14h3"/><path d="M8 6v4M16 6v4"/></svg></div>
+        <article class="card glass c-3 reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8 14h4"/></svg></div>
           <h3>桌面应用开箱即用</h3>
-          <p>微信、QQ、VLC、WPS、浏览器、终端均已就位。桌面 Dock 点击图标即可启动，已修复虚拟内存与 VLC 插件路径问题。</p>
-          <div class="mini-list"><span>微信</span><span>QQ</span><span>VLC</span><span>WPS</span></div>
+          <p>Dock 一键启动微信、QQ、VLC、WPS，已修复内存限制与 VLC 插件路径问题。</p>
         </article>
-        <article class="card glass c-2 reveal">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v4"/></svg></div>
-          <h3>鼠标精准直通</h3>
-          <p>支持电脑鼠标 / scrcpy UHID 直接控制桌面光标，悬停移动、左右键与滚轮一一对应，并隐藏 Android 系统自带指针，只保留桌面光标。</p>
-        </article>
-        <article class="card glass c-2 reveal">
+        <article class="card glass c-3 reveal">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></div>
-          <h3>电脑键盘直通</h3>
-          <p>字母、数字、符号、方向键、功能键与 Ctrl / Alt 修饰键全部转发至桌面终端和应用，配合手机软键盘可兼顾中文输入。</p>
+          <h3>电脑键鼠直通</h3>
+          <p>用 scrcpy UHID 把电脑鼠标和键盘转发到桌面，无需扩展坞。</p>
         </article>
-        <article class="card glass c-2 reveal">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1m0-12.8l-2.1 2.1m-8.6 8.6l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
-          <h3>高帧率 VNC 桌面</h3>
-          <p>内置轻量 VNC 客户端，自适应横屏全屏渲染，画面按比例铺满、不黑边；触屏可直接当触控板操作窗口。</p>
-        </article>
-        <article class="card glass c-2 reveal">
+        <article class="card glass c-3 reveal">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7l8-4Z"/><path d="M9 12l2 2 4-4"/></svg></div>
           <h3>应用内更新检测</h3>
-          <p>官网提供标准 JSON 更新接口，按 versionCode 比较版本，支持强制更新标记与下载地址下发，GitHub Pages 直接可用。</p>
+          <p>一个 JSON 接口返回最新版本号、下载地址与更新说明。</p>
         </article>
       </div>
     </div>
@@ -499,25 +454,25 @@ footer{padding:72px 0 34px}
   <section id="quickstart">
     <div class="container">
       <div class="sec-head reveal">
-        <span class="sec-tag">Quick Start</span>
-        <h2>三步，进入口袋里的 Linux</h2>
-        <p>无需扩展坞，也无需 Root。手机装好 BKW，电脑一根数据线就能键鼠操控。</p>
+        <span class="sec-tag">快速开始</span>
+        <h2>三步进入桌面</h2>
+        <p>不用 Root，也不用扩展坞。</p>
       </div>
       <div class="steps">
         <article class="step glass reveal">
-          <div class="step-num">STEP 01</div>
-          <h3>安装 APK 并创建实例</h3>
-          <p>在手机安装 BKW，打开后点击创建实例，选择 Ubuntu · GNOME 配置并等待 rootfs 准备完成。</p>
+          <div class="step-num">01</div>
+          <h3>安装并创建实例</h3>
+          <p>安装 BKW，新建 Ubuntu 24.04 实例，等待 rootfs 就绪。</p>
         </article>
         <article class="step glass reveal">
-          <div class="step-num">STEP 02</div>
-          <h3>一键启动 Ubuntu 桌面</h3>
-          <p>回到首页点击「启动」，应用会自动拉起 Xvnc 与 GNOME 会话并切入横屏桌面；Dock 上点微信、QQ、VLC 即可使用。</p>
+          <div class="step-num">02</div>
+          <h3>启动桌面</h3>
+          <p>点击启动进入 GNOME，在 Dock 上打开微信、QQ 或 VLC。</p>
         </article>
         <article class="step glass reveal">
-          <div class="step-num">STEP 03</div>
-          <h3>用电脑键鼠接管</h3>
-          <p>USB 连接手机并开启 USB 调试，在电脑双击 BKW 键鼠控制快捷方式，即可用电脑鼠标键盘直接操作整张桌面。</p>
+          <div class="step-num">03</div>
+          <h3>用电脑键鼠操控</h3>
+          <p>USB 连接手机并开启调试，运行键鼠控制脚本即可操作桌面。</p>
         </article>
       </div>
     </div>
@@ -527,53 +482,48 @@ footer{padding:72px 0 34px}
   <section id="download">
     <div class="container">
       <div class="sec-head reveal">
-        <span class="sec-tag">Download &amp; API</span>
-        <h2>下载 BKW，或接入更新检测</h2>
-        <p>官网托管在 GitHub Pages，更新数据与静态站点同源分发，也提供 Python 动态接口用于本地或自建服务。</p>
+        <span class="sec-tag">下载</span>
+        <h2>获取 BKW</h2>
+        <p>APK、源码和更新接口都在 GitHub。</p>
       </div>
       <div class="download-grid">
         <div class="dl-card glass reveal">
           <div>
-            <span class="dl-ver">最新版本 · v{{VERSION}}（versionCode {{VERSION_CODE}}）</span>
+            <span class="dl-ver">v{{VERSION}} · versionCode {{VERSION_CODE}}</span>
             <h3>BKW for Android</h3>
             <p>{{RELEASE_NOTES}}</p>
           </div>
           <div>
             <div class="dl-actions">
               <a class="btn btn-primary" href="{{DOWNLOAD_URL}}" target="_blank" rel="noopener">下载 APK</a>
-              <a class="btn btn-ghost" href="{{RELEASE_PAGE}}" target="_blank" rel="noopener">查看 Release</a>
               <a class="btn btn-ghost" href="{{REPO_URL}}" target="_blank" rel="noopener">GitHub 仓库</a>
             </div>
-            <p class="dl-note" style="margin-top:14px">系统要求：Android 8.0（API 26）及以上 · 推荐 8 核 / 8GB 内存 · 首次启动需下载并解压 rootfs</p>
+            <p class="dl-note" style="margin-top:14px">Android 8.0+ · 首次启动需准备 rootfs</p>
           </div>
         </div>
 
         <div class="api-card glass reveal" id="api">
           <div class="api-head">
-            <h3>应用内更新检测接口</h3>
+            <h3>更新检测接口</h3>
             <span class="api-badge">GET · JSON</span>
           </div>
           <div class="endpoint">
             <code id="apiUrl">{{API_URL}}</code>
             <button class="copy-btn" data-copy="#apiUrl">复制</button>
           </div>
-          <div class="endpoint">
-            <code id="apiLocal">{{API_URL}}?versionCode={{VERSION_CODE}}</code>
-            <button class="copy-btn" data-copy="#apiLocal">复制</button>
-          </div>
-<pre class="code"><span class="c2">// GET /api/update?versionCode={{VERSION_CODE}}</span>
-{
+          <p class="api-hint">返回 <code>latestVersionCode</code>、<code>downloadUrl</code>、<code>releaseNotes</code> 等字段；加上 <code>?versionCode=当前版本</code> 可直接得到 <code>hasUpdate</code>。</p>
+          <details class="api-more">
+            <summary>返回示例</summary>
+<pre class="code">{
   <span class="k">"ok"</span>: <span class="n">true</span>,
   <span class="k">"latestVersionCode"</span>: <span class="n">{{VERSION_CODE}}</span>,
   <span class="k">"latestVersionName"</span>: <span class="s">"{{VERSION}}"</span>,
-  <span class="k">"minSupportedVersionCode"</span>: <span class="n">1</span>,
   <span class="k">"forceUpdate"</span>: <span class="n">false</span>,
   <span class="k">"hasUpdate"</span>: <span class="n">false</span>,
   <span class="k">"downloadUrl"</span>: <span class="s">"{{DOWNLOAD_URL}}"</span>,
-  <span class="k">"releaseNotes"</span>: <span class="s">"…"</span>,
   <span class="k">"publishedAt"</span>: <span class="s">"{{RELEASE_DATE}}"</span>
 }</pre>
-          <p class="api-hint">静态站点直接读取 <code>api/update.json</code>，客户端自行比较 <code>latestVersionCode</code> 与当前 <code>versionCode</code>；Python 服务（<code>python server.py</code>）的 <code>/api/update?versionCode=当前版本号</code> 会额外返回 <code>hasUpdate</code> 与 <code>mustUpdate</code>。</p>
+          </details>
         </div>
       </div>
     </div>
@@ -587,29 +537,21 @@ footer{padding:72px 0 34px}
         <h2>常见问题</h2>
       </div>
       <div class="faq">
-        <details class="faq-item glass reveal" open>
-          <summary>BKW 需要 Root 吗？</summary>
-          <p>不需要。BKW 使用 proot 在应用私有目录中运行 Ubuntu rootfs，不修改系统分区，卸载应用即可清理全部 Linux 数据。</p>
+        <details class="faq-item glass reveal">
+          <summary>需要 Root 吗？</summary>
+          <p>不需要。proot 运行在应用私有目录里，不修改系统分区，卸载即可清理数据。</p>
         </details>
         <details class="faq-item glass reveal">
-          <summary>手机没有扩展坞，可以用电脑键鼠吗？</summary>
-          <p>可以。电脑安装 scrcpy 后使用鼠标 UHID / 键盘 UHID 模式连接手机，即可把电脑鼠标移动和键盘输入转发到 BKW 桌面，官网提供一键启动脚本。</p>
+          <summary>没有扩展坞也能用电脑键鼠？</summary>
+          <p>可以。电脑通过 scrcpy UHID 把鼠标键盘转发到桌面，USB 连接并开启调试即可。</p>
         </details>
         <details class="faq-item glass reveal">
-          <summary>为什么 Dock 点微信、QQ、VLC 打不开？</summary>
-          <p>旧版本存在虚拟内存限制和 VLC 插件路径问题，已在 v{{VERSION}} 修复：移除 24GB 虚拟内存 ulimit，并为 VLC 注入 <code>VLC_PLUGIN_PATH</code>。</p>
+          <summary>Dock 点微信、QQ、VLC 没反应？</summary>
+          <p>v{{VERSION}} 已修复：移除虚拟内存限制，并修正 VLC 插件路径。</p>
         </details>
         <details class="faq-item glass reveal">
-          <summary>应用内检测更新怎么对接？</summary>
-          <p>请求 <code>{{API_URL}}</code>，读取 JSON 中的 <code>latestVersionCode</code>，与本地 <code>BuildConfig.VERSION_CODE</code> 比较；若 <code>latestVersionCode</code> 更大则提示更新，若 <code>forceUpdate</code> 为 true 或当前版本低于 <code>minSupportedVersionCode</code> 则强制更新。</p>
-        </details>
-        <details class="faq-item glass reveal">
-          <summary>官网是怎么构建和部署的？</summary>
-          <p>官网由 Python 构建脚本 <code>build.py</code> 把模板与 <code>release.json</code> 编译成静态站点输出到 <code>docs/</code>，推送到 GitHub 后由 GitHub Pages 托管；本地可用 <code>python server.py</code> 启动带动态更新接口的服务。</p>
-        </details>
-        <details class="faq-item glass reveal">
-          <summary>数据会上传到云端吗？</summary>
-          <p>不会。桌面、应用与文件都运行并保存在手机本地，官网只提供静态页面与版本信息 JSON，不收集用户数据。</p>
+          <summary>应用内怎么检查更新？</summary>
+          <p>请求更新接口，比较 <code>latestVersionCode</code> 与本地 versionCode；<code>forceUpdate</code> 为 true 时强制更新。</p>
         </details>
       </div>
     </div>
@@ -623,18 +565,17 @@ footer{padding:72px 0 34px}
         <span class="brand-mark">
           <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M12 18v3"/><path d="M7.5 9l2 5 2.5-5 2.5 5 2-5"/></svg>
         </span>
-        <div>BKW<small>把完整的 Linux 桌面装进口袋</small></div>
+        <div>BKW<small>Android 上的 Linux 桌面</small></div>
       </div>
       <div class="foot-links">
         <a href="#features">特性</a>
         <a href="#quickstart">快速开始</a>
         <a href="#download">下载</a>
-        <a href="#api">更新接口</a>
         <a href="{{REPO_URL}}" target="_blank" rel="noopener">GitHub</a>
         <a href="{{RELEASE_PAGE}}" target="_blank" rel="noopener">Releases</a>
       </div>
     </div>
-    <div class="copyright">© 2027 BKW · Built with Python · Hosted on GitHub Pages</div>
+    <div class="copyright">© 2027 BKW · Hosted on GitHub Pages</div>
   </div>
 </footer>
 

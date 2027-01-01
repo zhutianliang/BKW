@@ -3,7 +3,7 @@
   "versionName": "0.1.0",
   "minSupportedVersionCode": 1,
   "forceUpdate": false,
-  "releaseNotes": "BKW 首个公开版本：在 Android 上运行 Ubuntu 24.04 + GNOME 桌面；桌面 Dock 一键启动微信、QQ、VLC；支持外接鼠标与键盘（含 scrcpy UHID）直通桌面。",
+  "releaseNotes": "首个公开版本：Ubuntu 24.04 + GNOME 桌面，Dock 一键启动微信、QQ、VLC，支持电脑键鼠直通。",
   "publishedAt": "2027-01-02",
   "downloadUrl": "https://github.com/zhutianliang/windroid/releases/download/v0.1.0/windroid-v0.1.0.apk",
   "releasePage": "https://github.com/zhutianliang/windroid/releases",
