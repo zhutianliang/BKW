@@ -79,23 +79,23 @@ button{font:inherit;border:0;background:none;cursor:pointer}
 
 /* ===== 导航（顶部通栏 → 下滑收为悬浮圆角条） ===== */
 .nav-wrap{
-  position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:center;
+  position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:center;
   padding:0;pointer-events:none;
-  transition:padding .55s cubic-bezier(.22,.8,.22,1);
+  transition:padding .62s cubic-bezier(.22,1,.36,1);
 }
-.nav-wrap.scrolled{padding:14px 20px 0}
+.nav-wrap.scrolled{padding:12px 20px 0}
 .nav{
   position:relative;pointer-events:auto;
   width:100%;max-width:100vw;height:72px;border-radius:0;
   display:flex;align-items:center;justify-content:space-between;
   padding:0 max(20px, calc((100vw - var(--max)) / 2));
-  transition:max-width .55s cubic-bezier(.22,.8,.22,1), height .55s cubic-bezier(.22,.8,.22,1),
-    border-radius .55s cubic-bezier(.22,.8,.22,1), background .4s ease, box-shadow .45s ease,
-    padding .55s cubic-bezier(.22,.8,.22,1), border-color .4s ease;
+  transition:max-width .62s cubic-bezier(.22,1,.36,1), height .62s cubic-bezier(.22,1,.36,1),
+    border-radius .62s cubic-bezier(.22,1,.36,1), background .4s ease, box-shadow .45s ease,
+    padding .62s cubic-bezier(.22,1,.36,1), border-color .4s ease;
 }
 .nav.glass{background:rgba(255,252,244,.2);border:0;border-bottom:1px solid rgba(255,255,255,.36);box-shadow:0 1px 0 rgba(255,255,255,.3) inset}
 .nav.scrolled{
-  max-width:var(--max);height:60px;border-radius:20px;
+  max-width:var(--max);height:58px;border-radius:28px;
   padding:0 14px 0 20px;
   background:rgba(255,252,244,.4);
   border:1px solid var(--line);
@@ -167,16 +167,6 @@ button{font:inherit;border:0;background:none;cursor:pointer}
 .desktop-title{flex:1;text-align:center;opacity:.85;letter-spacing:.02em}
 .desktop-body{position:absolute;inset:38px 0 0 0;display:flex;background:
   radial-gradient(120% 100% at 15% 0%,#456252 0%,#284234 42%,#172b23 100%)}
-.desk-wall{position:absolute;inset:0;display:grid;place-items:end end;padding:0 26px 24px 0;opacity:.88;pointer-events:none}
-.wall-logo{
-  width:24%;max-width:132px;border-radius:22px;display:block;
-  box-shadow:0 24px 60px rgba(0,0,0,.35), 0 0 60px rgba(226,168,82,.28);
-  animation:wallFloat 6s ease-in-out infinite;
-}
-@keyframes wallFloat{
-  0%,100%{transform:perspective(700px) rotateY(-8deg) rotateX(2deg) translateY(0)}
-  50%{transform:perspective(700px) rotateY(-8deg) rotateX(2deg) translateY(-8px)}
-}
 .dock{
   position:relative;z-index:2;width:56px;background:rgba(14,28,22,.42);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
@@ -240,68 +230,41 @@ section{padding:72px 0 0}
 .sec-head h2{font-size:clamp(28px,3.6vw,42px);line-height:1.22;letter-spacing:-.02em;font-weight:900;font-family:var(--font-serif)}
 .sec-head p{margin-top:12px;color:var(--muted);font-size:15.5px}
 
-/* ===== 特性 Bento（全息 3D 卡片） ===== */
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;perspective:1400px}
-.card{
-  position:relative;border-radius:var(--radius);padding:26px;overflow:hidden;
-  transform-style:preserve-3d;will-change:transform;
-  transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px));
-  transition:transform .55s cubic-bezier(.22,.8,.22,1), box-shadow .4s ease, border-color .4s ease;
+/* ===== 特性：无卡片列表 ===== */
+.feature-list{display:grid;grid-template-columns:1fr 1fr;column-gap:64px}
+.feature{
+  display:grid;grid-template-columns:40px 1fr;
+  padding:22px 0 24px;border-top:1px solid rgba(30,92,72,.16);
 }
-.card:hover{box-shadow:0 32px 70px -30px rgba(70,58,32,.42), 0 0 0 1px rgba(255,255,255,.45) inset, 0 0 38px -14px rgba(217,99,52,.28)}
-.card.tilting{transition:transform .1s linear, box-shadow .4s ease;--lift:-6px}
-.card::before{
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
-  background:
-    radial-gradient(420px circle at var(--mx,50%) var(--my,0%), rgba(255,255,255,.5), transparent 44%),
-    linear-gradient(115deg, transparent 22%, rgba(255,224,170,.26) 40%, rgba(255,255,255,.45) 50%, rgba(150,225,190,.24) 60%, transparent 78%);
-  background-size:100% 100%, 220% 220%;
-  background-position:0 0, calc(var(--mx,50%) * 1.4) calc(var(--my,50%) * 1.4);
-  opacity:0;transition:opacity .35s ease;mix-blend-mode:screen;
-}
-.card.tilting::before,.card:hover::before{opacity:1}
-.card > *{position:relative;z-index:1;transform:translateZ(18px)}
-.card .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,rgba(30,92,72,.15),rgba(30,92,72,.05));color:var(--blue-deep);border:1px solid rgba(255,255,255,.55);margin-bottom:18px}
-.card .ic svg{width:22px;height:22px}
-.card h3{font-size:18px;font-weight:800;letter-spacing:-.015em;margin-bottom:8px}
-.card p{color:var(--ink-2);font-size:14px;line-height:1.7}
-.c-4{grid-column:span 4}.c-2{grid-column:span 2}.c-3{grid-column:span 3}
-.card.highlight{
-  background:linear-gradient(145deg,rgba(31,92,73,.88),rgba(20,64,51,.8));
-  color:#fff;border-color:rgba(255,255,255,.32);
-  backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);
-}
-.card.highlight .ic{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.25)}
-.card.highlight p{color:rgba(255,255,255,.84)}
-.card .mini-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.card .mini-list span{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(255,252,244,.35);border:1px solid rgba(255,255,255,.55);color:var(--ink-2)}
-.card.highlight .mini-list span{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.25);color:#fff}
+.feature-idx{font-size:12px;font-weight:700;color:var(--warm);letter-spacing:.08em;padding-top:4px}
+.feature h3{font-size:19px;font-weight:800;letter-spacing:-.01em;margin-bottom:5px}
+.feature p{color:var(--ink-2);font-size:14.5px;line-height:1.65;max-width:400px}
 
-/* ===== 步骤 ===== */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.step{padding:28px;border-radius:var(--radius);position:relative;transition:transform .35s cubic-bezier(.22,.8,.22,1), box-shadow .35s ease}
-.step:hover{transform:translateY(-4px);box-shadow:0 26px 60px -30px rgba(70,58,32,.38), inset 0 1px 0 rgba(255,255,255,.65)}
-.step-num{font-size:13px;font-weight:800;color:var(--blue);letter-spacing:.08em;margin-bottom:16px;display:flex;align-items:center;gap:10px}
-.step-num::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(30,92,72,.35),transparent)}
-.step h3{font-size:19px;font-weight:800;margin-bottom:8px}
-.step p{color:var(--muted);font-size:14px;line-height:1.72}
+/* ===== 步骤：无卡片，仅细线分栏 ===== */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
+.step{padding:20px 0 0;border-top:1px solid rgba(30,92,72,.16)}
+.step-num{font-size:12px;font-weight:700;color:var(--warm);letter-spacing:.08em;margin-bottom:12px;display:block}
+.step h3{font-size:18px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+.step p{color:var(--ink-2);font-size:14.5px;line-height:1.65}
 
-/* ===== 下载与 API ===== */
-.download-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:18px;align-items:stretch}
-.dl-card{padding:32px;border-radius:var(--radius);display:flex;flex-direction:column;justify-content:space-between;gap:22px;position:relative;overflow:hidden}
-.dl-card::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(217,99,52,.24),transparent 68%);right:-90px;bottom:-120px;pointer-events:none}
-.dl-ver{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--blue-deep);background:rgba(30,92,72,.1);border:1px solid rgba(30,92,72,.18);padding:6px 12px;border-radius:999px;width:max-content}
-.dl-card h3{font-size:28px;letter-spacing:-.02em;font-weight:900;margin-top:10px;font-family:var(--font-serif)}
-.dl-card p{color:var(--ink-2);font-size:14.5px;margin-top:10px;line-height:1.75}
+/* ===== 下载与 API：无卡片分栏 ===== */
+.download-grid{
+  display:grid;grid-template-columns:1fr 1.05fr;gap:68px;align-items:start;
+  padding-top:26px;border-top:1px solid rgba(30,92,72,.16);
+}
+.dl-block{display:flex;flex-direction:column;gap:18px;min-width:0}
+.dl-ver{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--blue-deep);letter-spacing:.02em;width:max-content}
+.dl-block h3{font-size:28px;letter-spacing:-.02em;font-weight:900;margin-top:8px;font-family:var(--font-serif)}
+.dl-desc{color:var(--ink-2);font-size:14.5px;line-height:1.7;max-width:440px}
 .dl-brand{display:flex;align-items:center;gap:16px}
-.dl-brand .app-icon-lg{width:66px;height:66px;border-radius:18px;flex:none;object-fit:cover;display:block;box-shadow:0 14px 30px -12px rgba(18,92,108,.45), 0 0 0 1px rgba(255,255,255,.55)}
+.dl-brand .app-icon-lg{width:64px;height:64px;border-radius:16px;flex:none;object-fit:cover;display:block;box-shadow:0 14px 30px -12px rgba(18,92,108,.45), 0 0 0 1px rgba(255,255,255,.55)}
 .dl-brand .dl-ver{margin-bottom:0}
-.dl-actions{display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:1}
+.dl-actions{display:flex;flex-wrap:wrap;gap:10px}
 .dl-note{font-size:12.5px;color:var(--muted)}
-.api-card{padding:28px;border-radius:var(--radius);display:flex;flex-direction:column;gap:14px;min-width:0}
+.api-card{display:flex;flex-direction:column;gap:14px;min-width:0}
 .api-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .api-head h3{font-size:18px;font-weight:800}
-.api-badge{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:#e5f9ee;color:#128653;border:1px solid rgba(18,134,83,.16)}
+.api-badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(18,134,83,.1);color:#128653;border:1px solid rgba(18,134,83,.16)}
 .endpoint{
   display:flex;align-items:center;gap:8px;padding:9px 10px 9px 14px;border-radius:12px;
   background:rgba(255,255,255,.34);border:1px solid rgba(255,255,255,.55);
@@ -325,18 +288,18 @@ details.api-more summary::after{content:"+";font-size:16px;font-weight:500;line-
 details.api-more[open] summary::after{transform:rotate(45deg)}
 details.api-more .code{margin-top:10px;font-size:11.5px;padding:12px 14px}
 
-/* ===== FAQ ===== */
-.faq{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-details.faq-item{border-radius:20px;padding:0 22px;overflow:hidden}
-details.faq-item summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:700;font-size:15.5px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+/* ===== FAQ：无卡片列表 ===== */
+.faq{border-top:1px solid rgba(30,92,72,.16)}
+details.faq-item{padding:0;border-bottom:1px solid rgba(30,92,72,.16);overflow:hidden}
+details.faq-item summary{list-style:none;cursor:pointer;padding:18px 2px;font-weight:700;font-size:15.5px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 details.faq-item summary::-webkit-details-marker{display:none}
 details.faq-item summary::after{content:"+";font-size:20px;font-weight:400;color:var(--blue);transition:transform .25s;line-height:1}
 details.faq-item[open] summary::after{transform:rotate(45deg)}
-details.faq-item p{color:var(--muted);font-size:14px;line-height:1.78;padding:0 0 20px}
+details.faq-item p{color:var(--ink-2);font-size:14px;line-height:1.75;padding:0 2px 18px;max-width:720px}
 
-/* ===== 页脚 ===== */
-footer{padding:72px 0 34px}
-.foot{border-radius:24px;padding:28px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+/* ===== 页脚：无卡片 ===== */
+footer{padding:68px 0 34px}
+.foot{border-top:1px solid rgba(30,92,72,.16);padding:24px 0 0;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .foot-left{display:flex;align-items:center;gap:12px;font-weight:800}
 .foot-left small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
 .foot-links{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13.5px;color:var(--muted)}
@@ -346,9 +309,9 @@ footer{padding:72px 0 34px}
 /* ===== 滚动出现 ===== */
 .reveal{opacity:1;translate:0 0}
 .reveal.in{animation:rise .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--rd,0s)}
-.bento .card:nth-child(2),.steps .step:nth-child(2),.faq .faq-item:nth-child(2){--rd:.08s}
-.bento .card:nth-child(3),.steps .step:nth-child(3),.faq .faq-item:nth-child(3){--rd:.16s}
-.bento .card:nth-child(4),.faq .faq-item:nth-child(4){--rd:.24s}
+.feature-list .feature:nth-child(2),.steps .step:nth-child(2),.faq .faq-item:nth-child(2){--rd:.08s}
+.feature-list .feature:nth-child(3),.steps .step:nth-child(3),.faq .faq-item:nth-child(3){--rd:.16s}
+.feature-list .feature:nth-child(4),.faq .faq-item:nth-child(4){--rd:.24s}
 @keyframes rise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
 
 /* ===== 响应式 ===== */
@@ -357,12 +320,9 @@ footer{padding:72px 0 34px}
   .hero{padding-top:126px}
   .stage{max-width:640px;margin:0 auto;width:100%}
   .desktop{transform:none}
-  .bento{grid-template-columns:repeat(2,1fr)}
-  .c-4,.c-2,.c-3{grid-column:span 2}
-  .download-grid{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr}
-  .stat-strip{grid-template-columns:repeat(2,1fr)}
-  .faq{grid-template-columns:1fr}
+  .feature-list{grid-template-columns:1fr;column-gap:0}
+  .download-grid{grid-template-columns:1fr;gap:44px}
+  .steps{grid-template-columns:1fr;gap:28px}
 }
 @media (max-width:720px){
   .nav-wrap{position:fixed}
@@ -373,13 +333,9 @@ footer{padding:72px 0 34px}
   .nav-links a{padding:12px 14px}
   .menu-btn{display:grid}
   .hero h1{font-size:clamp(34px,10vw,48px)}
-  .bento{grid-template-columns:1fr}
-  .c-4,.c-2,.c-3{grid-column:span 1}
-  .float-1{right:2px;top:-14px}
-  .float-2{left:2px;bottom:-16px}
-  .stat b{font-size:21px}
-  .dl-card,.api-card{padding:24px}
-  .foot{padding:22px}
+  .foot{padding:20px 0 0}
+  .feature{grid-template-columns:32px 1fr}
+  .dl-brand .app-icon-lg{width:56px;height:56px;border-radius:14px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -424,7 +380,7 @@ footer{padding:72px 0 34px}
       <div>
         <p class="eyebrow">Android · Ubuntu 24.04</p>
         <h1>手机上运行<br><span class="grad">完整 Linux 桌面</span></h1>
-        <p class="lead">在 Android 上运行 Ubuntu 24.04 + GNOME，免 Root，Dock 一键打开微信、QQ、VLC。</p>
+        <p class="lead">Android 上的 Ubuntu 24.04 + GNOME 桌面，免 Root。</p>
         <div class="hero-actions">
           <a class="btn btn-primary" id="heroDownload" href="{{DOWNLOAD_URL}}" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
@@ -445,9 +401,6 @@ footer{padding:72px 0 34px}
               <span class="desktop-title">Ubuntu 24.04 LTS · GNOME · BKW</span>
             </div>
             <div class="desktop-body">
-              <div class="desk-wall" aria-hidden="true">
-                <img class="wall-logo" src="assets/app-icon.png" alt="" width="190" height="190">
-              </div>
               <div class="dock" aria-hidden="true">
                 <span class="dock-icon wx">微</span>
                 <span class="dock-icon qq">Q</span>
@@ -480,26 +433,34 @@ footer{padding:72px 0 34px}
         <span class="sec-tag">特性</span>
         <h2>桌面该有的，都在</h2>
       </div>
-      <div class="bento">
-        <article class="card highlight c-3 reveal">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M8 20h8M12 16v4"/></svg></div>
-          <h3>Ubuntu 24.04 + GNOME</h3>
-          <p>proot 运行完整 rootfs，无需 Root。</p>
+      <div class="feature-list">
+        <article class="feature reveal">
+          <span class="feature-idx">01</span>
+          <div>
+            <h3>Ubuntu 24.04 + GNOME</h3>
+            <p>proot 运行完整 rootfs，无需 Root。</p>
+          </div>
         </article>
-        <article class="card glass c-3 reveal">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8 14h4"/></svg></div>
-          <h3>桌面应用开箱即用</h3>
-          <p>Dock 一键启动微信、QQ、VLC、WPS。</p>
+        <article class="feature reveal">
+          <span class="feature-idx">02</span>
+          <div>
+            <h3>桌面应用开箱即用</h3>
+            <p>Dock 一键启动微信、QQ、VLC、WPS。</p>
+          </div>
         </article>
-        <article class="card glass c-3 reveal">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></div>
-          <h3>电脑键鼠直通</h3>
-          <p>scrcpy UHID 转发，无需扩展坞。</p>
+        <article class="feature reveal">
+          <span class="feature-idx">03</span>
+          <div>
+            <h3>电脑键鼠直通</h3>
+            <p>scrcpy UHID 转发，无需扩展坞。</p>
+          </div>
         </article>
-        <article class="card glass c-3 reveal">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7l8-4Z"/><path d="M9 12l2 2 4-4"/></svg></div>
-          <h3>应用内更新检测</h3>
-          <p>一个 JSON 接口返回版本与下载地址。</p>
+        <article class="feature reveal">
+          <span class="feature-idx">04</span>
+          <div>
+            <h3>应用内更新检测</h3>
+            <p>一个 JSON 接口返回版本与下载地址。</p>
+          </div>
         </article>
       </div>
     </div>
@@ -513,17 +474,17 @@ footer{padding:72px 0 34px}
         <h2>三步进入桌面</h2>
       </div>
       <div class="steps">
-        <article class="step glass reveal">
+        <article class="step reveal">
           <div class="step-num">01</div>
           <h3>安装并创建实例</h3>
           <p>安装 APK，新建 Ubuntu 24.04 实例。</p>
         </article>
-        <article class="step glass reveal">
+        <article class="step reveal">
           <div class="step-num">02</div>
           <h3>启动桌面</h3>
           <p>点击启动进入 GNOME。</p>
         </article>
-        <article class="step glass reveal">
+        <article class="step reveal">
           <div class="step-num">03</div>
           <h3>用电脑键鼠操控</h3>
           <p>USB 连接，运行键鼠控制脚本。</p>
@@ -540,27 +501,23 @@ footer{padding:72px 0 34px}
         <h2>获取 BKW</h2>
       </div>
       <div class="download-grid">
-        <div class="dl-card glass reveal">
-          <div>
-            <div class="dl-brand">
-              <img class="app-icon-lg" src="assets/app-icon.png" alt="BKW 应用图标" width="66" height="66">
-              <div>
-                <span class="dl-ver">v{{VERSION}} · versionCode {{VERSION_CODE}}</span>
-                <h3>BKW for Android</h3>
-              </div>
+        <div class="dl-block reveal">
+          <div class="dl-brand">
+            <img class="app-icon-lg" src="assets/app-icon.png" alt="BKW 应用图标" width="64" height="64">
+            <div>
+              <span class="dl-ver">v{{VERSION}} · versionCode {{VERSION_CODE}}</span>
+              <h3>BKW for Android</h3>
             </div>
-            <p>{{RELEASE_NOTES}}</p>
           </div>
-          <div>
-            <div class="dl-actions">
-              <a class="btn btn-primary" href="{{DOWNLOAD_URL}}" target="_blank" rel="noopener">下载 APK</a>
-              <a class="btn btn-ghost" href="{{REPO_URL}}" target="_blank" rel="noopener">GitHub 仓库</a>
-            </div>
-            <p class="dl-note" style="margin-top:14px">Android 8.0+ · 首次启动需准备 rootfs</p>
+          <p class="dl-desc">{{RELEASE_NOTES}}</p>
+          <div class="dl-actions">
+            <a class="btn btn-primary" href="{{DOWNLOAD_URL}}" target="_blank" rel="noopener">下载 APK</a>
+            <a class="btn btn-ghost" href="{{REPO_URL}}" target="_blank" rel="noopener">GitHub 仓库</a>
           </div>
+          <p class="dl-note">Android 8.0+ · 首次启动需准备 rootfs</p>
         </div>
 
-        <div class="api-card glass reveal" id="api">
+        <div class="api-card reveal" id="api">
           <div class="api-head">
             <h3>更新检测接口</h3>
             <span class="api-badge">GET · JSON</span>
@@ -595,19 +552,19 @@ footer{padding:72px 0 34px}
         <h2>常见问题</h2>
       </div>
       <div class="faq">
-        <details class="faq-item glass reveal">
+        <details class="faq-item reveal">
           <summary>需要 Root 吗？</summary>
           <p>不需要。proot 运行在应用私有目录，卸载即可清理。</p>
         </details>
-        <details class="faq-item glass reveal">
+        <details class="faq-item reveal">
           <summary>没有扩展坞也能用电脑键鼠？</summary>
           <p>可以。USB 连接后通过 scrcpy UHID 转发鼠标键盘。</p>
         </details>
-        <details class="faq-item glass reveal">
+        <details class="faq-item reveal">
           <summary>Dock 点微信、QQ、VLC 没反应？</summary>
           <p>v{{VERSION}} 已修复，重新下载安装即可。</p>
         </details>
-        <details class="faq-item glass reveal">
+        <details class="faq-item reveal">
           <summary>应用内怎么检查更新？</summary>
           <p>请求更新接口，比较 <code>latestVersionCode</code> 与本地版本号。</p>
         </details>
@@ -618,7 +575,7 @@ footer{padding:72px 0 34px}
 
 <footer>
   <div class="container">
-    <div class="foot glass">
+    <div class="foot">
       <div class="foot-left">
         <span class="brand-mark">
           <img src="assets/app-icon.png" alt="" width="36" height="36">
@@ -643,35 +600,14 @@ footer{padding:72px 0 34px}
   const nav = document.getElementById('nav');
   const navWrap = nav.closest('.nav-wrap');
   const onScroll = () => {
-    const s = window.scrollY > 16;
+    const s = window.scrollY > 8;
     nav.classList.toggle('scrolled', s);
     navWrap.classList.toggle('scrolled', s);
   };
   onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
 
-  // 3D 全息卡片：指针跟随倾斜与高光
+  // 首屏桌面预览：跟随指针的 3D 视差
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.querySelectorAll('.card').forEach(card => {
-      card.addEventListener('pointermove', e => {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width;
-        const y = (e.clientY - r.top) / r.height;
-        card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
-        card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
-        card.style.setProperty('--ry', ((x - .5) * 10).toFixed(2) + 'deg');
-        card.style.setProperty('--rx', ((.5 - y) * 8).toFixed(2) + 'deg');
-        card.classList.add('tilting');
-      });
-      card.addEventListener('pointerleave', () => {
-        card.classList.remove('tilting');
-        card.style.setProperty('--rx', '0deg');
-        card.style.setProperty('--ry', '0deg');
-        card.style.setProperty('--mx', '50%');
-        card.style.setProperty('--my', '0%');
-      });
-    });
-
-    // 首屏桌面预览：跟随指针的 3D 视差
     const stage = document.querySelector('.stage');
     if (stage) {
       stage.addEventListener('pointermove', e => {
