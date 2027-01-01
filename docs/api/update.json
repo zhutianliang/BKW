@@ -4,9 +4,9 @@
   "latestVersionName": "0.1.0",
   "minSupportedVersionCode": 1,
   "forceUpdate": false,
-  "downloadUrl": "https://github.com/zhutianliang/windroid/releases/download/v0.1.0/windroid-v0.1.0.apk",
-  "releasePage": "https://github.com/zhutianliang/windroid/releases",
-  "homepage": "https://zhutianliang.github.io/windroid/",
+  "downloadUrl": "https://github.com/zhutianliang/BKW/releases/download/v0.1.0/BKW-v0.1.0.apk",
+  "releasePage": "https://github.com/zhutianliang/BKW/releases",
+  "homepage": "https://zhutianliang.github.io/BKW/",
   "releaseNotes": "首个公开版本：Ubuntu 24.04 + GNOME 桌面，Dock 一键启动微信、QQ、VLC，支持电脑键鼠直通。",
   "publishedAt": "2027-01-02"
 }

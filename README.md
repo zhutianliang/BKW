@@ -9,9 +9,9 @@ BKW 是运行在 Android 上的 Linux 桌面环境（Ubuntu 24.04 + GNOME，免 
 
 BKW 官方站点使用 Python 构建与提供更新检测接口，静态产物托管在 GitHub Pages。
 
-- 官网：https://zhutianliang.github.io/windroid/
-- 仓库：https://github.com/zhutianliang/windroid
-- 更新检测接口：https://zhutianliang.github.io/windroid/api/update.json
+- 官网：https://zhutianliang.github.io/BKW/
+- 仓库：https://github.com/zhutianliang/BKW
+- 更新检测接口：https://zhutianliang.github.io/BKW/api/update.json
 
 ## 目录结构
 
@@ -51,7 +51,7 @@ PORT=9000 python server.py               # macOS / Linux
 ### 静态接口（GitHub Pages，直接可用）
 
 ```
-GET https://zhutianliang.github.io/windroid/api/update.json
+GET https://zhutianliang.github.io/BKW/api/update.json
 ```
 
 返回示例：
@@ -63,9 +63,9 @@ GET https://zhutianliang.github.io/windroid/api/update.json
   "latestVersionName": "0.1.0",
   "minSupportedVersionCode": 1,
   "forceUpdate": false,
-  "downloadUrl": "https://github.com/zhutianliang/windroid/releases/latest",
-  "releasePage": "https://github.com/zhutianliang/windroid/releases",
-  "homepage": "https://zhutianliang.github.io/windroid/",
+  "downloadUrl": "https://github.com/zhutianliang/BKW/releases/latest",
+  "releasePage": "https://github.com/zhutianliang/BKW/releases",
+  "homepage": "https://zhutianliang.github.io/BKW/",
   "releaseNotes": "BKW 首个公开版本：……",
   "publishedAt": "2027-01-02"
 }
@@ -93,7 +93,7 @@ GET /api/download        # 302 跳转到最新 APK 下载地址
 
 ```kotlin
 // 读取 release.json 中的 apiUrl 或直接写死
-val url = "https://zhutianliang.github.io/windroid/api/update.json"
+val url = "https://zhutianliang.github.io/BKW/api/update.json"
 val json = URL(url).openStream().bufferedReader().use { it.readText() }
 val obj = JSONObject(json)
 val latestCode = obj.getInt("latestVersionCode")
@@ -118,3 +118,4 @@ if (latestCode > current) {
 - GitHub Pages 配置：`main` 分支 / `docs` 目录。
 - 站点使用单文件 HTML（CSS/JS 内联）、无外部图片依赖；字体来自 `miaoda.feishu.cn` CDN，并带系统字体回退。
 - `docs/api/update.json` 由 `build.py` 自动生成，不需要手工维护。
+
