@@ -5,7 +5,7 @@
   "forceUpdate": false,
   "releaseNotes": "Windroid 首个公开版本：在 Android 上运行 Ubuntu 24.04 + GNOME 桌面；桌面 Dock 一键启动微信、QQ、VLC；支持外接鼠标与键盘（含 scrcpy UHID）直通桌面。",
   "publishedAt": "2027-01-02",
-  "downloadUrl": "https://github.com/zhutianliang/windroid/releases/latest",
+  "downloadUrl": "https://github.com/zhutianliang/windroid/releases/download/v0.1.0/windroid-v0.1.0.apk",
   "releasePage": "https://github.com/zhutianliang/windroid/releases",
   "repoUrl": "https://github.com/zhutianliang/windroid",
   "pagesUrl": "https://zhutianliang.github.io/windroid/",
