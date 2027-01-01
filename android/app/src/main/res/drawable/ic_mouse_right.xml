@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="28dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- 鼠标外轮廓 -->
+    <path
+        android:pathData="M12,2.5 A6.5,6.5 0 0,0 5.5,9 V15 A6.5,6.5 0 0,0 12,21.5 A6.5,6.5 0 0,0 18.5,15 V9 A6.5,6.5 0 0,0 12,2.5 Z"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.5" />
+    <!-- 左右键分割线 -->
+    <path
+        android:pathData="M12,2.5 V9.5"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.5" />
+    <path
+        android:pathData="M5.5,9.5 H18.5"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.5" />
+    <!-- 右键高亮填充 -->
+    <path
+        android:pathData="M12.8,4.2 V9 H17.5 V9 C17.5,6.4 15.5,4.4 12.8,4.2 Z"
+        android:fillColor="#FFFFFFFF" />
+</vector>
