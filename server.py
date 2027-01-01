@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Windroid 官网本地服务（纯 Python 标准库，无第三方依赖）。
+"""BKW 官网本地服务（纯 Python 标准库，无第三方依赖）。
 
 - 静态站点：docs/
 - 应用内更新检测接口：GET /api/update（可选 ?versionCode=1 计算 hasUpdate / mustUpdate）
@@ -53,10 +53,10 @@ def build_update_payload(current_version_code: int | None = None) -> dict:
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "WindroidSite/1.0"
+    server_version = "BKWSite/1.0"
 
     def log_message(self, fmt: str, *args) -> None:  # 简洁日志
-        print("[windroid] " + (fmt % args))
+        print("[bkw] " + (fmt % args))
 
     def _json(self, data: dict, status: int = 200) -> None:
         body = json.dumps(data, ensure_ascii=False, indent=2).encode("utf-8")
@@ -146,7 +146,7 @@ def main() -> None:
     port = int(os.environ.get("PORT", "8000"))
     host = os.environ.get("HOST", "127.0.0.1")
     httpd = ThreadingHTTPServer((host, port), Handler)
-    print(f"Windroid 官网已启动：http://{host}:{port}/")
+    print(f"BKW 官网已启动：http://{host}:{port}/")
     print(f"更新检测接口：http://{host}:{port}/api/update?versionCode=1")
     try:
         httpd.serve_forever()

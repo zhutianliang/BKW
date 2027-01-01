@@ -1,6 +1,6 @@
-# Windroid 官网
+# BKW 官网
 
-Windroid（Android 上的 Ubuntu + GNOME 桌面）官方站点，使用 Python 构建与提供更新检测接口，静态产物托管在 GitHub Pages。
+BKW（Android 上的 Ubuntu + GNOME 桌面）官方站点，使用 Python 构建与提供更新检测接口，静态产物托管在 GitHub Pages。
 
 - 官网：https://zhutianliang.github.io/windroid/
 - 仓库：https://github.com/zhutianliang/windroid
@@ -59,7 +59,7 @@ GET https://zhutianliang.github.io/windroid/api/update.json
   "downloadUrl": "https://github.com/zhutianliang/windroid/releases/latest",
   "releasePage": "https://github.com/zhutianliang/windroid/releases",
   "homepage": "https://zhutianliang.github.io/windroid/",
-  "releaseNotes": "Windroid 首个公开版本：……",
+  "releaseNotes": "BKW 首个公开版本：……",
   "publishedAt": "2027-01-02"
 }
 ```
