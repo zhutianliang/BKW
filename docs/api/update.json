@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "latestVersionCode": 1,
+  "latestVersionName": "0.1.0",
+  "minSupportedVersionCode": 1,
+  "forceUpdate": false,
+  "downloadUrl": "https://github.com/zhutianliang/windroid/releases/latest",
+  "releasePage": "https://github.com/zhutianliang/windroid/releases",
+  "homepage": "https://zhutianliang.github.io/windroid/",
+  "releaseNotes": "Windroid 首个公开版本：在 Android 上运行 Ubuntu 24.04 + GNOME 桌面；桌面 Dock 一键启动微信、QQ、VLC；支持外接鼠标与键盘（含 scrcpy UHID）直通桌面。",
+  "publishedAt": "2027-01-02"
+}
