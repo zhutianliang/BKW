@@ -209,13 +209,16 @@ button{font:inherit;border:0;background:none;cursor:pointer}
 @keyframes spinGlow{to{transform:rotate(360deg)}}
 .desktop{
   position:relative;z-index:1;border-radius:28px;padding:12px;overflow:hidden;
-  transform:rotateY(calc(-6deg + var(--sry,0deg))) rotateX(calc(2deg + var(--srx,0deg))) translateY(var(--slift,0px));
-  transform-style:preserve-3d;
+  transform:rotateY(var(--ry,-6deg)) rotateX(var(--rx,2deg)) translateY(var(--lift,0px));
+  transform-style:preserve-3d;backface-visibility:hidden;
+  cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  will-change:transform;
   box-shadow:0 26px 70px -30px rgba(25,60,45,.45), inset 0 1px 0 rgba(255,255,255,.6);
-  transition:transform .6s cubic-bezier(.22,.8,.22,1), box-shadow .5s ease;
+  transition:transform .72s cubic-bezier(.2,.85,.25,1.08), box-shadow .5s ease;
 }
 [data-theme="dark"] .desktop{box-shadow:0 26px 70px -30px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.12)}
-.stage.tilting .desktop{transition:transform .12s linear, box-shadow .5s ease;--slift:-4px}
+.stage.tilting .desktop{transition:transform .06s linear, box-shadow .5s ease;--lift:-6px;cursor:grabbing;box-shadow:0 34px 86px -30px rgba(25,60,45,.55), inset 0 1px 0 rgba(255,255,255,.6)}
+[data-theme="dark"] .stage.tilting .desktop{box-shadow:0 34px 86px -30px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.12)}
 .desktop::after{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;
   background:linear-gradient(115deg,transparent 34%,rgba(255,255,255,.32) 45%,rgba(255,222,176,.24) 52%,transparent 64%);
@@ -405,7 +408,6 @@ footer{padding:68px 0 34px}
   .hero-grid{grid-template-columns:1fr;gap:34px}
   .hero{padding-top:126px}
   .stage{max-width:640px;margin:0 auto;width:100%}
-  .desktop{transform:none}
   .feature-list{grid-template-columns:1fr;column-gap:0}
   .download-grid{grid-template-columns:1fr;gap:44px}
   .term-card-body.quickstart-steps{grid-template-columns:1fr;gap:28px}
@@ -746,24 +748,44 @@ footer{padding:68px 0 34px}
     });
   }
 
-  // 首屏桌面预览：跟随指针的 3D 视差
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const stage = document.querySelector('.stage');
-    if (stage) {
-      stage.addEventListener('pointermove', e => {
-        const r = stage.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width;
-        const y = (e.clientY - r.top) / r.height;
-        stage.classList.add('tilting');
-        stage.style.setProperty('--sry', ((x - .5) * 10).toFixed(2) + 'deg');
-        stage.style.setProperty('--srx', ((.5 - y) * 8).toFixed(2) + 'deg');
-      });
-      stage.addEventListener('pointerleave', () => {
-        stage.classList.remove('tilting');
-        stage.style.setProperty('--sry', '0deg');
-        stage.style.setProperty('--srx', '0deg');
-      });
-    }
+  // 首屏桌面预览：按住卡片拖动，上下左右任意角度 3D 倾斜
+  const stage = document.querySelector('.stage');
+  const card = stage ? stage.querySelector('.desktop') : null;
+  if (stage && card) {
+    const MAX_Y = 22, MAX_X = 18;
+    let activePointer = null;
+    const updateTilt = e => {
+      const r = stage.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+      const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+      card.style.setProperty('--ry', (nx * MAX_Y).toFixed(2) + 'deg');
+      card.style.setProperty('--rx', (-ny * MAX_X).toFixed(2) + 'deg');
+    };
+    const release = e => {
+      if (e && activePointer !== null && e.pointerId !== activePointer) return;
+      activePointer = null;
+      stage.classList.remove('tilting');
+      card.style.removeProperty('--ry');
+      card.style.removeProperty('--rx');
+    };
+    card.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (activePointer !== null) return;
+      activePointer = e.pointerId;
+      try { card.setPointerCapture(e.pointerId); } catch (err) {}
+      stage.classList.add('tilting');
+      updateTilt(e);
+      e.preventDefault();
+    });
+    card.addEventListener('pointermove', e => {
+      if (e.pointerId !== activePointer) return;
+      updateTilt(e);
+      e.preventDefault();
+    });
+    card.addEventListener('pointerup', release);
+    card.addEventListener('pointercancel', release);
+    card.addEventListener('lostpointercapture', release);
   }
 
   // 移动端菜单
