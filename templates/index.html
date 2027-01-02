@@ -206,59 +206,132 @@ button{font:inherit;border:0;background:none;cursor:pointer}
   background:conic-gradient(from 180deg,rgba(217,99,52,.3),rgba(226,168,82,.22),rgba(30,92,72,.34),rgba(217,99,52,.3));
   filter:blur(52px);opacity:.7;animation:spinGlow 18s linear infinite;
 }
+.stage::after{
+  content:"";position:absolute;left:9%;right:9%;bottom:-24px;height:54px;z-index:0;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(18,52,38,.46),rgba(18,52,38,.16) 45%,transparent 72%);
+  filter:blur(18px);opacity:.85;pointer-events:none;will-change:transform;
+  transform:translateX(var(--shx,0px)) scaleX(1.02);
+  transition:transform .18s ease-out, opacity .35s ease;
+}
+[data-theme="dark"] .stage::after{background:radial-gradient(ellipse at center,rgba(0,0,0,.78),rgba(0,0,0,.32) 45%,transparent 74%);opacity:.9}
 @keyframes spinGlow{to{transform:rotate(360deg)}}
 .desktop{
   position:relative;z-index:1;border-radius:28px;padding:12px;overflow:hidden;
-  transform:rotateY(var(--ry,-6deg)) rotateX(var(--rx,2deg)) translateY(var(--lift,0px));
+  transform:translate3d(var(--tx,0px),var(--ty,0px),0) translateY(var(--lift,0px)) rotateY(var(--ry,-6deg)) rotateX(var(--rx,2deg));
   transform-style:preserve-3d;backface-visibility:hidden;
   cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
   will-change:transform;
-  box-shadow:0 26px 70px -30px rgba(25,60,45,.45), inset 0 1px 0 rgba(255,255,255,.6);
+  box-shadow:
+    0 46px 96px -34px rgba(22,58,42,.55),
+    0 22px 44px -24px rgba(22,58,42,.32),
+    0 2px 0 rgba(255,255,255,.35) inset,
+    inset 0 1px 0 rgba(255,255,255,.68);
   transition:transform .72s cubic-bezier(.2,.85,.25,1.08), box-shadow .5s ease;
 }
-[data-theme="dark"] .desktop{box-shadow:0 26px 70px -30px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.12)}
-.stage.tilting .desktop{transition:transform .06s linear, box-shadow .5s ease;--lift:-6px;cursor:grabbing;box-shadow:0 34px 86px -30px rgba(25,60,45,.55), inset 0 1px 0 rgba(255,255,255,.6)}
-[data-theme="dark"] .stage.tilting .desktop{box-shadow:0 34px 86px -30px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.12)}
+[data-theme="dark"] .desktop{
+  box-shadow:
+    0 46px 96px -34px rgba(0,0,0,.78),
+    0 22px 44px -24px rgba(0,0,0,.55),
+    0 0 0 1px rgba(255,255,255,.06) inset,
+    inset 0 1px 0 rgba(255,255,255,.12);
+}
+.stage.hovering .desktop{
+  --lift:-4px;
+  transition:transform .16s cubic-bezier(.22,.8,.22,1), box-shadow .4s ease;
+  box-shadow:
+    0 56px 112px -34px rgba(22,58,42,.62),
+    0 28px 54px -24px rgba(22,58,42,.38),
+    0 2px 0 rgba(255,255,255,.38) inset,
+    inset 0 1px 0 rgba(255,255,255,.7);
+}
+[data-theme="dark"] .stage.hovering .desktop{
+  box-shadow:
+    0 56px 112px -34px rgba(0,0,0,.85),
+    0 28px 54px -24px rgba(0,0,0,.6),
+    0 0 0 1px rgba(255,255,255,.08) inset,
+    inset 0 1px 0 rgba(255,255,255,.14);
+}
+.stage.tilting .desktop{
+  --lift:-6px;
+  transition:transform .06s linear, box-shadow .4s ease;
+  cursor:grabbing;
+  box-shadow:
+    0 62px 120px -36px rgba(22,58,42,.66),
+    0 30px 58px -24px rgba(22,58,42,.4),
+    0 2px 0 rgba(255,255,255,.4) inset,
+    inset 0 1px 0 rgba(255,255,255,.7);
+}
+[data-theme="dark"] .stage.tilting .desktop{
+  box-shadow:
+    0 62px 120px -36px rgba(0,0,0,.9),
+    0 30px 58px -24px rgba(0,0,0,.65),
+    0 0 0 1px rgba(255,255,255,.09) inset,
+    inset 0 1px 0 rgba(255,255,255,.15);
+}
+.stage.hovering .desktop::after,.stage.tilting .desktop::after{opacity:1}
+.desktop::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
+  background:radial-gradient(360px circle at var(--gx,50%) var(--gy,35%),rgba(255,255,255,.22),rgba(255,226,180,.08) 38%,transparent 68%);
+  opacity:0;transition:opacity .35s ease;mix-blend-mode:screen;
+}
+.stage:hover .desktop::before,.stage.tilting .desktop::before{opacity:1}
 .desktop::after{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;
-  background:linear-gradient(115deg,transparent 34%,rgba(255,255,255,.32) 45%,rgba(255,222,176,.24) 52%,transparent 64%);
-  transform:translateX(-120%);transition:transform 1s cubic-bezier(.22,.8,.22,1);mix-blend-mode:screen;
+  background:linear-gradient(115deg,transparent 34%,rgba(255,255,255,.24) 45%,rgba(255,222,176,.18) 52%,transparent 64%);
+  transform:translateX(-120%);transition:transform 1s cubic-bezier(.22,.8,.22,1), opacity .35s ease;opacity:0;mix-blend-mode:screen;
 }
-.stage:hover .desktop::after{transform:translateX(120%)}
-.desktop-inner{border-radius:19px;overflow:hidden;background:#16211b;position:relative;aspect-ratio:16/10.6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-.desktop-top{height:40px;display:flex;align-items:center;gap:12px;padding:0 15px;background:rgba(16,24,20,.9);color:#d7d2c2;font-size:11.5px;border-bottom:1px solid rgba(255,255,255,.08)}
+.stage:hover .desktop::after{transform:translateX(120%);opacity:1}
+.desktop-inner{border-radius:19px;overflow:hidden;background:#16211b;position:relative;aspect-ratio:16/10.6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12), inset 0 14px 30px -22px rgba(255,255,255,.22)}
+.desktop-top{
+  position:relative;z-index:2;height:40px;display:flex;align-items:center;gap:12px;padding:0 15px;
+  background:linear-gradient(180deg,rgba(24,34,28,.95),rgba(14,22,18,.92));
+  color:#e3decd;font-size:11.5px;border-bottom:1px solid rgba(255,255,255,.08);
+}
 .win-dots{display:flex;gap:6px;flex:none}
-.win-dots i{width:9px;height:9px;border-radius:50%;display:block}
+.win-dots i{width:9px;height:9px;border-radius:50%;display:block;box-shadow:inset 0 -1px 1px rgba(0,0,0,.22)}
 .win-dots i:nth-child(1){background:#ff6058}.win-dots i:nth-child(2){background:#ffbd2e}.win-dots i:nth-child(3){background:#28c840}
-.desktop-title{flex:1;text-align:center;opacity:.86;letter-spacing:.04em;font-size:11.5px;white-space:nowrap}
+.desktop-title{flex:1;text-align:center;opacity:.88;letter-spacing:.045em;font-size:11.5px;white-space:nowrap}
 .desktop-spacer{width:39px;flex:none}
+.desktop-time{width:39px;flex:none;text-align:right;font-size:10.5px;letter-spacing:.03em;opacity:.68;font-variant-numeric:tabular-nums;white-space:nowrap}
 .desktop-body{position:absolute;inset:40px 0 0 0;display:flex;background:
   linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
   linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),
-  radial-gradient(120% 100% at 15% 0%,#4f6c5b 0%,#2a4638 42%,#15271f 100%);
-  background-size:32px 32px,32px 32px,100% 100%}
+  radial-gradient(70% 82% at 82% 12%,rgba(226,168,102,.18),transparent 64%),
+  radial-gradient(120% 100% at 15% 0%,#54735f 0%,#2a4638 42%,#13241d 100%);
+  background-size:32px 32px,32px 32px,100% 100%,100% 100%}
 .dock{
-  position:relative;z-index:2;width:56px;background:rgba(14,28,22,.42);
+  position:relative;z-index:2;width:58px;background:linear-gradient(180deg,rgba(16,30,24,.55),rgba(10,20,16,.4));
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  border-right:1px solid rgba(255,255,255,.1);
-  display:flex;flex-direction:column;align-items:center;gap:9px;padding:12px 0;
+  border-right:1px solid rgba(255,255,255,.1);box-shadow:inset -8px 0 18px -12px rgba(0,0,0,.4);
+  display:flex;flex-direction:column;align-items:center;gap:9px;padding:13px 0 14px;
 }
-.dock-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;box-shadow:0 6px 12px rgba(0,0,0,.25);position:relative}
-.dock-icon::after{content:"";position:absolute;left:-6px;top:50%;width:3px;height:3px;border-radius:50%;background:#fff;transform:translateY(-50%);opacity:.9}
-.dock-icon.wx{background:linear-gradient(140deg,#45d66b,#19b54a)}
-.dock-icon.qq{background:linear-gradient(140deg,#56b7ff,#1f8fff)}
-.dock-icon.vlc{background:linear-gradient(140deg,#ffb347,#f07b1d)}
-.dock-icon.wps{background:linear-gradient(140deg,#ff6b6b,#e64242)}
-.dock-icon.term{background:linear-gradient(140deg,#3a3f55,#181b2b);font-family:monospace;font-size:10px}
-.dock-icon.files{background:linear-gradient(140deg,#7cc4ff,#3d8ef7)}
-.desk-content{position:relative;flex:1;padding:20px 20px 20px 22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.dock-icon{
+  width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:13px;font-weight:800;
+  color:#fff;box-shadow:0 8px 16px -6px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.28);
+  position:relative;overflow:visible;
+}
+.dock-icon svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
+.dock-icon::after{content:"";position:absolute;left:-6px;top:50%;width:3px;height:3px;border-radius:50%;background:#fff;transform:translateY(-50%);opacity:.85;box-shadow:0 0 6px rgba(255,255,255,.55)}
+.dock-icon.wx{background:linear-gradient(145deg,#4bdb7d,#159948)}
+.dock-icon.qq{background:linear-gradient(145deg,#63bdff,#1a7fe0)}
+.dock-icon.vlc{background:linear-gradient(145deg,#ffbe5c,#e87418)}
+.dock-icon.wps{background:linear-gradient(145deg,#ff7a7a,#d93b3b)}
+.dock-icon.term{background:linear-gradient(145deg,#3c435f,#171a2b);font-family:"SFMono-Regular",Consolas,monospace;font-size:10.5px;letter-spacing:-.02em}
+.dock-icon.files{background:linear-gradient(145deg,#83cbff,#2f7de0)}
+.desk-content{position:relative;flex:1;padding:22px 22px 22px 24px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .term{
-  width:min(82%,390px);border-radius:14px;background:rgba(10,16,13,.82);
-  border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 44px -20px rgba(0,0,0,.7);
+  width:min(84%,400px);border-radius:14px;background:linear-gradient(180deg,rgba(13,21,17,.88),rgba(9,15,12,.86));
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 24px 48px -22px rgba(0,0,0,.78), inset 0 1px 0 rgba(255,255,255,.09);
   overflow:hidden;align-self:flex-start;
 }
-.term-head{height:30px;display:flex;align-items:center;padding:0 12px;background:rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.07);color:#b3b9a7;font-size:11px;letter-spacing:.03em}
-.term-body{padding:12px 14px 13px;font-family:"SFMono-Regular",Consolas,monospace;font-size:clamp(11px,1.25vw,12.5px);line-height:1.85;color:#e7e1d0;letter-spacing:.01em;white-space:nowrap;overflow:hidden}
+.term-head{
+  height:31px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 13px;
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03));
+  border-bottom:1px solid rgba(255,255,255,.07);color:#bcc3b1;font-size:11px;letter-spacing:.03em;
+}
+.term-tag{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#8e9585;opacity:.75}
+.term-body{padding:13px 15px 14px;font-family:"SFMono-Regular",Consolas,monospace;font-size:clamp(11px,1.25vw,12.5px);line-height:1.85;color:#e9e3d2;letter-spacing:.01em;white-space:nowrap;overflow:hidden}
 .term-body .p{color:#9fd8a9}
 .term-body .c{color:#f0b07a}
 .term-body .dim{color:#a6a48f}
@@ -503,20 +576,20 @@ footer{padding:68px 0 34px}
             <div class="desktop-top">
               <span class="win-dots"><i></i><i></i><i></i></span>
               <span class="desktop-title">Ubuntu 24.04 LTS · GNOME</span>
-              <span class="desktop-spacer" aria-hidden="true"></span>
+              <span class="desktop-time">09:41</span>
             </div>
             <div class="desktop-body">
               <div class="dock" aria-hidden="true">
-                <span class="dock-icon wx">微</span>
-                <span class="dock-icon qq">Q</span>
-                <span class="dock-icon vlc">V</span>
-                <span class="dock-icon wps">W</span>
+                <span class="dock-icon wx"><svg viewBox="0 0 24 24"><path d="M8.5 5.5c-3 0-5.5 2-5.5 4.6 0 1.5.8 2.9 2 3.7l-.5 1.9 2.2-1.1c.6.1 1.2.2 1.8.2 3 0 5.5-2 5.5-4.6S11.5 5.5 8.5 5.5Z"/><path d="M14.8 10.5c2.6 0 4.7 1.7 4.7 3.9 0 1.2-.7 2.3-1.7 3l.4 1.6-1.9-.9c-.5.1-1 .2-1.5.2-2.6 0-4.7-1.7-4.7-3.9s2.1-3.9 4.7-3.9Z"/></svg></span>
+                <span class="dock-icon qq"><svg viewBox="0 0 24 24"><path d="M4.5 6.5h15v9.5H11l-4.5 3.5V16H4.5z"/><path d="M8.5 11.2h.01M12 11.2h.01M15.5 11.2h.01"/></svg></span>
+                <span class="dock-icon vlc"><svg viewBox="0 0 24 24"><path d="M9 4.5h6l3.5 14.5h-13z"/><path d="M8 12.5h8"/></svg></span>
+                <span class="dock-icon wps"><svg viewBox="0 0 24 24"><path d="M7 3.8h7l3 3v13.4H7z"/><path d="M14 3.8v3h3M9.5 12h5M9.5 15h5"/></svg></span>
                 <span class="dock-icon term">&gt;_</span>
-                <span class="dock-icon files">▤</span>
+                <span class="dock-icon files"><svg viewBox="0 0 24 24"><path d="M3.5 7.2A2.2 2.2 0 0 1 5.7 5h4l2 2h6.6a2.2 2.2 0 0 1 2.2 2.2v7.6a2.2 2.2 0 0 1-2.2 2.2H5.7a2.2 2.2 0 0 1-2.2-2.2z"/></svg></span>
               </div>
               <div class="desk-content">
                 <div class="term">
-                  <div class="term-head">bkw@ubuntu: ~</div>
+                  <div class="term-head"><span>bkw@ubuntu: ~</span><span class="term-tag">bash</span></div>
                   <div class="term-body">
                     <div><span class="p">bkw@ubuntu</span>:<span class="c">~</span>$ uname -sr</div>
                     <div class="dim">Linux 6.8.0-proot aarch64</div>
@@ -748,44 +821,71 @@ footer{padding:68px 0 34px}
     });
   }
 
-  // 首屏桌面预览：按住卡片拖动，上下左右任意角度 3D 倾斜
+  // 首屏全息卡片：鼠标悬停跟随指针移动，按住可任意角度倾斜，松手回弹
   const stage = document.querySelector('.stage');
   const card = stage ? stage.querySelector('.desktop') : null;
   if (stage && card) {
-    const MAX_Y = 22, MAX_X = 18;
+    const HOVER_Y = 16, HOVER_X = 14, DRAG_Y = 22, DRAG_X = 18;
+    const HOVER_TX = 9, HOVER_TY = 7, DRAG_TX = 5, DRAG_TY = 4;
     let activePointer = null;
-    const updateTilt = e => {
+    const updateCard = (e, dragging) => {
       const r = stage.getBoundingClientRect();
       if (!r.width || !r.height) return;
       const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
       const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
-      card.style.setProperty('--ry', (nx * MAX_Y).toFixed(2) + 'deg');
-      card.style.setProperty('--rx', (-ny * MAX_X).toFixed(2) + 'deg');
+      const maxY = dragging ? DRAG_Y : HOVER_Y;
+      const maxX = dragging ? DRAG_X : HOVER_X;
+      const tx = nx * (dragging ? DRAG_TX : HOVER_TX);
+      const ty = ny * (dragging ? DRAG_TY : HOVER_TY);
+      card.style.setProperty('--ry', (nx * maxY).toFixed(2) + 'deg');
+      card.style.setProperty('--rx', (-ny * maxX).toFixed(2) + 'deg');
+      card.style.setProperty('--tx', tx.toFixed(2) + 'px');
+      card.style.setProperty('--ty', ty.toFixed(2) + 'px');
+      card.style.setProperty('--gx', (nx * 50 + 50).toFixed(1) + '%');
+      card.style.setProperty('--gy', (ny * 50 + 50).toFixed(1) + '%');
+      stage.style.setProperty('--shx', (-tx * 0.7).toFixed(2) + 'px');
     };
-    const release = e => {
-      if (e && activePointer !== null && e.pointerId !== activePointer) return;
+    const clearCard = () => {
+      ['--ry','--rx','--tx','--ty','--gx','--gy'].forEach(p => card.style.removeProperty(p));
+      stage.style.removeProperty('--shx');
+    };
+    const resetCard = () => {
       activePointer = null;
-      stage.classList.remove('tilting');
-      card.style.removeProperty('--ry');
-      card.style.removeProperty('--rx');
+      stage.classList.remove('tilting', 'hovering');
+      clearCard();
     };
+    stage.addEventListener('pointermove', e => {
+      if (activePointer !== null) {
+        if (e.pointerId !== activePointer) return;
+        updateCard(e, true);
+        e.preventDefault();
+        return;
+      }
+      if (e.pointerType === 'touch') return;
+      stage.classList.add('hovering');
+      updateCard(e, false);
+    });
+    stage.addEventListener('pointerleave', () => {
+      if (activePointer === null) resetCard();
+    });
     card.addEventListener('pointerdown', e => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (activePointer !== null) return;
       activePointer = e.pointerId;
       try { card.setPointerCapture(e.pointerId); } catch (err) {}
+      stage.classList.remove('hovering');
       stage.classList.add('tilting');
-      updateTilt(e);
+      updateCard(e, true);
       e.preventDefault();
     });
-    card.addEventListener('pointermove', e => {
-      if (e.pointerId !== activePointer) return;
-      updateTilt(e);
-      e.preventDefault();
-    });
+    const release = e => {
+      if (e && activePointer !== null && e.pointerId !== activePointer) return;
+      resetCard();
+    };
     card.addEventListener('pointerup', release);
     card.addEventListener('pointercancel', release);
     card.addEventListener('lostpointercapture', release);
+    window.addEventListener('blur', () => { if (activePointer !== null) resetCard(); });
   }
 
   // 移动端菜单
