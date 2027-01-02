@@ -311,13 +311,23 @@ button{font:inherit;border:0;background:none;cursor:pointer}
   position:relative;overflow:visible;
 }
 .dock-icon svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
-.dock-icon::after{content:"";position:absolute;left:-6px;top:50%;width:3px;height:3px;border-radius:50%;background:#fff;transform:translateY(-50%);opacity:.85;box-shadow:0 0 6px rgba(255,255,255,.55)}
+.dock-icon::after{content:"";position:absolute;left:-6px;top:50%;width:3px;height:3px;border-radius:50%;background:#fff;transform:translateY(-50%);opacity:.22;box-shadow:0 0 6px rgba(255,255,255,.35)}
+.dock-icon.wx::after,.dock-icon.qq::after,.dock-icon.term::after{opacity:.9;box-shadow:0 0 7px rgba(255,255,255,.65)}
 .dock-icon.wx{background:linear-gradient(145deg,#4bdb7d,#159948)}
 .dock-icon.qq{background:linear-gradient(145deg,#63bdff,#1a7fe0)}
 .dock-icon.vlc{background:linear-gradient(145deg,#ffbe5c,#e87418)}
 .dock-icon.wps{background:linear-gradient(145deg,#ff7a7a,#d93b3b)}
 .dock-icon.term{background:linear-gradient(145deg,#3c435f,#171a2b);font-family:"SFMono-Regular",Consolas,monospace;font-size:10.5px;letter-spacing:-.02em}
 .dock-icon.files{background:linear-gradient(145deg,#83cbff,#2f7de0)}
+.desk-icons{position:absolute;top:16px;right:15px;z-index:1;display:flex;flex-direction:column;gap:15px;pointer-events:none}
+.desk-icon{display:flex;flex-direction:column;align-items:center;gap:5px;width:44px}
+.desk-icon i{display:block;position:relative;width:28px;height:23px;filter:drop-shadow(0 7px 10px rgba(0,0,0,.32))}
+.di-folder{background:linear-gradient(145deg,#f4bd71,#d78b3c);border-radius:4px 4px 6px 6px}
+.di-folder::before{content:"";position:absolute;left:2px;top:-4px;width:14px;height:6px;background:#e9aa57;border-radius:3px 3px 0 0}
+.di-doc{background:linear-gradient(145deg,#eee9da,#cbc4b0);border-radius:4px;width:22px!important;height:26px!important;margin:0 auto}
+.di-doc::before{content:"";position:absolute;right:0;top:0;border-top:8px solid #b2ab97;border-left:8px solid transparent}
+.di-doc::after{content:"";position:absolute;left:5px;right:5px;top:11px;height:1.5px;background:rgba(55,52,40,.34);box-shadow:0 4px 0 rgba(55,52,40,.24),0 8px 0 rgba(55,52,40,.2)}
+.desk-icon em{font-style:normal;font-size:8.5px;line-height:1.2;color:rgba(255,255,255,.84);text-shadow:0 1px 3px rgba(0,0,0,.65);letter-spacing:.02em;white-space:nowrap}
 .desk-content{position:relative;flex:1;padding:22px 22px 22px 24px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .term{
   width:min(84%,400px);border-radius:14px;background:linear-gradient(180deg,rgba(13,21,17,.88),rgba(9,15,12,.86));
@@ -506,6 +516,9 @@ footer{padding:68px 0 34px}
   .desk-content{padding:16px 14px 16px 16px}
   .term{width:min(88%,390px)}
 }
+@media (max-width:460px){
+  .desk-icons{display:none}
+}
 @media (max-width:380px){
   .nav .btn{padding:0 11px;font-size:13px}
   .theme-btn,.menu-btn{width:36px;height:36px}
@@ -586,6 +599,10 @@ footer{padding:68px 0 34px}
                 <span class="dock-icon wps"><svg viewBox="0 0 24 24"><path d="M7 3.8h7l3 3v13.4H7z"/><path d="M14 3.8v3h3M9.5 12h5M9.5 15h5"/></svg></span>
                 <span class="dock-icon term">&gt;_</span>
                 <span class="dock-icon files"><svg viewBox="0 0 24 24"><path d="M3.5 7.2A2.2 2.2 0 0 1 5.7 5h4l2 2h6.6a2.2 2.2 0 0 1 2.2 2.2v7.6a2.2 2.2 0 0 1-2.2 2.2H5.7a2.2 2.2 0 0 1-2.2-2.2z"/></svg></span>
+              </div>
+              <div class="desk-icons" aria-hidden="true">
+                <span class="desk-icon"><i class="di-folder"></i><em>rootfs</em></span>
+                <span class="desk-icon"><i class="di-doc"></i><em>README</em></span>
               </div>
               <div class="desk-content">
                 <div class="term">
@@ -821,18 +838,25 @@ footer{padding:68px 0 34px}
     });
   }
 
-  // 首屏全息卡片：鼠标悬停跟随指针移动，按住可任意角度倾斜，松手回弹
+  // 实时时钟
+  const clockEl = document.querySelector('.desktop-time');
+  const renderClock = () => {
+    if (!clockEl) return;
+    const now = new Date();
+    clockEl.textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  };
+  renderClock();
+  setInterval(renderClock, 1000);
+
+  // 首屏全息卡片：全屏范围跟随鼠标，按压任意角度倾斜，松手回到跟随状态
   const stage = document.querySelector('.stage');
   const card = stage ? stage.querySelector('.desktop') : null;
   if (stage && card) {
     const HOVER_Y = 16, HOVER_X = 14, DRAG_Y = 22, DRAG_X = 18;
-    const HOVER_TX = 9, HOVER_TY = 7, DRAG_TX = 5, DRAG_TY = 4;
+    const HOVER_TX = 12, HOVER_TY = 9, DRAG_TX = 5, DRAG_TY = 4;
     let activePointer = null;
-    const updateCard = (e, dragging) => {
-      const r = stage.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
-      const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const applyCard = (nx, ny, dragging) => {
       const maxY = dragging ? DRAG_Y : HOVER_Y;
       const maxX = dragging ? DRAG_X : HOVER_X;
       const tx = nx * (dragging ? DRAG_TX : HOVER_TX);
@@ -845,6 +869,19 @@ footer{padding:68px 0 34px}
       card.style.setProperty('--gy', (ny * 50 + 50).toFixed(1) + '%');
       stage.style.setProperty('--shx', (-tx * 0.7).toFixed(2) + 'px');
     };
+    const updateByStage = e => {
+      const r = stage.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const nx = clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1, 1);
+      const ny = clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1, 1);
+      applyCard(nx, ny, true);
+    };
+    const updateHover = e => {
+      const vw = window.innerWidth || 1, vh = window.innerHeight || 1;
+      const nx = clamp((e.clientX / vw * 2 - 1) * 1.08, -1, 1);
+      const ny = clamp((e.clientY / vh * 2 - 1) * 1.08, -1, 1);
+      applyCard(nx, ny, false);
+    };
     const clearCard = () => {
       ['--ry','--rx','--tx','--ty','--gx','--gy'].forEach(p => card.style.removeProperty(p));
       stage.style.removeProperty('--shx');
@@ -854,20 +891,17 @@ footer{padding:68px 0 34px}
       stage.classList.remove('tilting', 'hovering');
       clearCard();
     };
-    stage.addEventListener('pointermove', e => {
+    window.addEventListener('pointermove', e => {
       if (activePointer !== null) {
         if (e.pointerId !== activePointer) return;
-        updateCard(e, true);
+        updateByStage(e);
         e.preventDefault();
         return;
       }
       if (e.pointerType === 'touch') return;
       stage.classList.add('hovering');
-      updateCard(e, false);
-    });
-    stage.addEventListener('pointerleave', () => {
-      if (activePointer === null) resetCard();
-    });
+      updateHover(e);
+    }, {passive: false});
     card.addEventListener('pointerdown', e => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (activePointer !== null) return;
@@ -875,17 +909,32 @@ footer{padding:68px 0 34px}
       try { card.setPointerCapture(e.pointerId); } catch (err) {}
       stage.classList.remove('hovering');
       stage.classList.add('tilting');
-      updateCard(e, true);
+      updateByStage(e);
       e.preventDefault();
     });
     const release = e => {
-      if (e && activePointer !== null && e.pointerId !== activePointer) return;
-      resetCard();
+      if (activePointer === null) return;
+      if (e && e.pointerId !== activePointer) return;
+      const hoverAgain = e && e.type === 'pointerup' && e.pointerType !== 'touch' && e.clientX >= 0 && e.clientY >= 0;
+      activePointer = null;
+      stage.classList.remove('tilting');
+      if (hoverAgain) {
+        stage.classList.add('hovering');
+        updateHover(e);
+      } else {
+        stage.classList.remove('hovering');
+        clearCard();
+      }
     };
     card.addEventListener('pointerup', release);
     card.addEventListener('pointercancel', release);
     card.addEventListener('lostpointercapture', release);
-    window.addEventListener('blur', () => { if (activePointer !== null) resetCard(); });
+    document.documentElement.addEventListener('mouseleave', () => {
+      if (activePointer === null) resetCard();
+    });
+    window.addEventListener('blur', () => {
+      if (activePointer !== null || stage.classList.contains('hovering')) resetCard();
+    });
   }
 
   // 移动端菜单
