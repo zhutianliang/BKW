@@ -333,7 +333,7 @@ button{font:inherit;border:0;background:none;cursor:pointer}
 .di-doc::after{content:"";position:absolute;left:5px;right:5px;top:11px;height:1.5px;background:rgba(55,52,40,.34);box-shadow:0 4px 0 rgba(55,52,40,.24),0 8px 0 rgba(55,52,40,.2)}
 .desk-icon em{font-style:normal;font-size:8.5px;line-height:1.2;color:rgba(255,255,255,.84);text-shadow:0 1px 3px rgba(0,0,0,.65);letter-spacing:.02em;white-space:nowrap}
 .desk-content{position:relative;flex:1;padding:22px 22px 22px 24px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.term{
+.desk-content > .term{
   width:min(84%,400px);border-radius:14px;background:linear-gradient(180deg,rgba(13,21,17,.88),rgba(9,15,12,.86));
   border:1px solid rgba(255,255,255,.14);
   box-shadow:0 24px 48px -22px rgba(0,0,0,.78), inset 0 1px 0 rgba(255,255,255,.09);
@@ -518,7 +518,7 @@ footer{padding:68px 0 34px}
   .code{white-space:pre-wrap;word-break:break-word}
   .desktop-title{font-size:10.5px;letter-spacing:.02em}
   .desk-content{padding:16px 14px 16px 16px}
-  .term{width:min(88%,390px)}
+  .desk-content > .term{width:min(88%,390px)}
 }
 @media (max-width:460px){
   .desk-icons{display:none}
