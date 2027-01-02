@@ -201,11 +201,6 @@ button{font:inherit;border:0;background:none;cursor:pointer}
 
 /* ===== 桌面预览 ===== */
 .stage{position:relative;perspective:1200px}
-.stage::before{
-  content:"";position:absolute;inset:-8% 0;z-index:0;border-radius:50%;pointer-events:none;
-  background:conic-gradient(from 180deg,rgba(217,99,52,.3),rgba(226,168,82,.22),rgba(30,92,72,.34),rgba(217,99,52,.3));
-  filter:blur(52px);opacity:.7;animation:spinGlow 18s linear infinite;
-}
 .stage::after{
   content:"";position:absolute;left:9%;right:9%;bottom:-24px;height:54px;z-index:0;border-radius:50%;
   background:radial-gradient(ellipse at center,rgba(18,52,38,.46),rgba(18,52,38,.16) 45%,transparent 72%);
@@ -214,7 +209,6 @@ button{font:inherit;border:0;background:none;cursor:pointer}
   transition:transform .18s ease-out, opacity .35s ease;
 }
 [data-theme="dark"] .stage::after{background:radial-gradient(ellipse at center,rgba(0,0,0,.78),rgba(0,0,0,.32) 45%,transparent 74%);opacity:.9}
-@keyframes spinGlow{to{transform:rotate(360deg)}}
 .desktop{
   position:relative;z-index:1;border-radius:28px;padding:12px;overflow:hidden;
   transform:translate3d(var(--tx,0px),var(--ty,0px),0) translateY(var(--lift,0px)) rotateY(var(--ry,-6deg)) rotateX(var(--rx,2deg));
@@ -530,7 +524,6 @@ footer{padding:68px 0 34px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;translate:0 0}
-  .stage::before{animation:none}
 }
 </style>
 </head>
