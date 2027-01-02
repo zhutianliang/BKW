@@ -317,7 +317,8 @@ button{font:inherit;border:0;background:none;cursor:pointer}
 .dock-icon.qq{background:linear-gradient(145deg,#63bdff,#1a7fe0)}
 .dock-icon.vlc{background:linear-gradient(145deg,#ffbe5c,#e87418)}
 .dock-icon.wps{background:linear-gradient(145deg,#ff7a7a,#d93b3b)}
-.dock-icon.term{background:linear-gradient(145deg,#3c435f,#171a2b);font-family:"SFMono-Regular",Consolas,monospace;font-size:10.5px;letter-spacing:-.02em}
+.dock-icon.term{background:linear-gradient(145deg,#3c435f,#171a2b)}
+.dock-icon.term svg{width:19px;height:19px;stroke-width:2}
 .dock-icon.files{background:linear-gradient(145deg,#83cbff,#2f7de0)}
 .desk-icons{position:absolute;top:16px;right:15px;z-index:1;display:flex;flex-direction:column;gap:15px;pointer-events:none}
 .desk-icon{display:flex;flex-direction:column;align-items:center;gap:5px;width:44px}
@@ -597,7 +598,7 @@ footer{padding:68px 0 34px}
                 <span class="dock-icon qq"><svg viewBox="0 0 24 24"><path d="M4.5 6.5h15v9.5H11l-4.5 3.5V16H4.5z"/><path d="M8.5 11.2h.01M12 11.2h.01M15.5 11.2h.01"/></svg></span>
                 <span class="dock-icon vlc"><svg viewBox="0 0 24 24"><path d="M9 4.5h6l3.5 14.5h-13z"/><path d="M8 12.5h8"/></svg></span>
                 <span class="dock-icon wps"><svg viewBox="0 0 24 24"><path d="M7 3.8h7l3 3v13.4H7z"/><path d="M14 3.8v3h3M9.5 12h5M9.5 15h5"/></svg></span>
-                <span class="dock-icon term">&gt;_</span>
+                <span class="dock-icon term"><svg viewBox="0 0 24 24"><path d="M5.5 7.5 10 12l-4.5 4.5"/><path d="M12 16.5h6.5"/></svg></span>
                 <span class="dock-icon files"><svg viewBox="0 0 24 24"><path d="M3.5 7.2A2.2 2.2 0 0 1 5.7 5h4l2 2h6.6a2.2 2.2 0 0 1 2.2 2.2v7.6a2.2 2.2 0 0 1-2.2 2.2H5.7a2.2 2.2 0 0 1-2.2-2.2z"/></svg></span>
               </div>
               <div class="desk-icons" aria-hidden="true">
@@ -852,35 +853,48 @@ footer{padding:68px 0 34px}
   const stage = document.querySelector('.stage');
   const card = stage ? stage.querySelector('.desktop') : null;
   if (stage && card) {
-    const HOVER_Y = 16, HOVER_X = 14, DRAG_Y = 22, DRAG_X = 18;
-    const HOVER_TX = 12, HOVER_TY = 9, DRAG_TX = 5, DRAG_TY = 4;
+    const MAX_TILT = 20;
+    const HOVER_TX = 12, HOVER_TY = 10, DRAG_TX = 5, DRAG_TY = 4;
     let activePointer = null;
+    let dragStart = null;
     const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
     const applyCard = (nx, ny, dragging) => {
-      const maxY = dragging ? DRAG_Y : HOVER_Y;
-      const maxX = dragging ? DRAG_X : HOVER_X;
       const tx = nx * (dragging ? DRAG_TX : HOVER_TX);
       const ty = ny * (dragging ? DRAG_TY : HOVER_TY);
-      card.style.setProperty('--ry', (nx * maxY).toFixed(2) + 'deg');
-      card.style.setProperty('--rx', (-ny * maxX).toFixed(2) + 'deg');
+      card.style.setProperty('--ry', (nx * MAX_TILT).toFixed(2) + 'deg');
+      card.style.setProperty('--rx', (-ny * MAX_TILT).toFixed(2) + 'deg');
       card.style.setProperty('--tx', tx.toFixed(2) + 'px');
       card.style.setProperty('--ty', ty.toFixed(2) + 'px');
       card.style.setProperty('--gx', (nx * 50 + 50).toFixed(1) + '%');
       card.style.setProperty('--gy', (ny * 50 + 50).toFixed(1) + '%');
       stage.style.setProperty('--shx', (-tx * 0.7).toFixed(2) + 'px');
     };
-    const updateByStage = e => {
-      const r = stage.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      const nx = clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1, 1);
-      const ny = clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1, 1);
-      applyCard(nx, ny, true);
+    const viewportCoords = e => {
+      const vw = window.innerWidth || 1, vh = window.innerHeight || 1;
+      return {
+        nx: clamp((e.clientX / vw * 2 - 1) * 1.04, -1, 1),
+        ny: clamp((e.clientY / vh * 2 - 1) * 1.04, -1, 1)
+      };
     };
     const updateHover = e => {
-      const vw = window.innerWidth || 1, vh = window.innerHeight || 1;
-      const nx = clamp((e.clientX / vw * 2 - 1) * 1.08, -1, 1);
-      const ny = clamp((e.clientY / vh * 2 - 1) * 1.08, -1, 1);
-      applyCard(nx, ny, false);
+      const p = viewportCoords(e);
+      applyCard(p.nx, p.ny, false);
+    };
+    const startDrag = e => {
+      const r = stage.getBoundingClientRect();
+      const p = viewportCoords(e);
+      dragStart = {
+        x: e.clientX, y: e.clientY, nx: p.nx, ny: p.ny,
+        rx: Math.max(r.width * 0.78, 240),
+        ry: Math.max(r.height * 0.86, 200)
+      };
+      applyCard(p.nx, p.ny, true);
+    };
+    const updateDrag = e => {
+      if (!dragStart) return;
+      const nx = clamp(dragStart.nx + (e.clientX - dragStart.x) / dragStart.rx, -1, 1);
+      const ny = clamp(dragStart.ny + (e.clientY - dragStart.y) / dragStart.ry, -1, 1);
+      applyCard(nx, ny, true);
     };
     const clearCard = () => {
       ['--ry','--rx','--tx','--ty','--gx','--gy'].forEach(p => card.style.removeProperty(p));
@@ -888,13 +902,14 @@ footer{padding:68px 0 34px}
     };
     const resetCard = () => {
       activePointer = null;
+      dragStart = null;
       stage.classList.remove('tilting', 'hovering');
       clearCard();
     };
     window.addEventListener('pointermove', e => {
       if (activePointer !== null) {
         if (e.pointerId !== activePointer) return;
-        updateByStage(e);
+        updateDrag(e);
         e.preventDefault();
         return;
       }
@@ -909,7 +924,7 @@ footer{padding:68px 0 34px}
       try { card.setPointerCapture(e.pointerId); } catch (err) {}
       stage.classList.remove('hovering');
       stage.classList.add('tilting');
-      updateByStage(e);
+      startDrag(e);
       e.preventDefault();
     });
     const release = e => {
@@ -917,6 +932,7 @@ footer{padding:68px 0 34px}
       if (e && e.pointerId !== activePointer) return;
       const hoverAgain = e && e.type === 'pointerup' && e.pointerType !== 'touch' && e.clientX >= 0 && e.clientY >= 0;
       activePointer = null;
+      dragStart = null;
       stage.classList.remove('tilting');
       if (hoverAgain) {
         stage.classList.add('hovering');
